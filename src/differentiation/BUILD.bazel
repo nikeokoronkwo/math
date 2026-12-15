@@ -1,0 +1,8 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+cc_library(
+    name = "differentiation",
+    srcs = ["differentiation.cc"],
+    hdrs = ["differentiation.h"],
+    visibility = ["//visibility:public"]
+)

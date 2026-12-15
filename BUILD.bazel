@@ -1,0 +1,38 @@
+load(
+    "@rules_xcodeproj//xcodeproj:defs.bzl",
+    "top_level_target",
+    "xcodeproj",
+)
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+
+
+xcodeproj(
+    name = "xcodeproj",
+    project_name = "Math",
+    tags = ["manual"],
+    top_level_targets = [
+        "//test/differentiation:differentiation_test",
+        ":math_example_differentiation"
+    ],
+)
+
+cc_library(
+    name = "math",
+    deps = [
+        "//src/differentiation"
+    ],
+    includes = [
+        "include",
+    ],
+
+)
+
+cc_binary(
+    name = "math_example_differentiation",
+    srcs = ["examples/differentiation.cc"],
+    deps = [
+        ":math"
+    ],
+    visibility = ["//visibility:public"]
+)

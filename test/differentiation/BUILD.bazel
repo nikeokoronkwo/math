@@ -1,0 +1,10 @@
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+cc_test(
+    name = "differentiation_test",
+    srcs = glob(["*.test.cc"]),
+    deps = [
+        "//src/differentiation"
+    ],
+    visibility = ["//visibility:public"]
+)
